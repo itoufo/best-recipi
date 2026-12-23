@@ -7,12 +7,12 @@
  *
  * 必要な環境変数 (.env.local など):
  *   REVALIDATE_SECRET    Vercel の REVALIDATE_SECRET と同じ値
- *   REVALIDATE_SITE_URL  省略時は https://recipi.jp
+ *   REVALIDATE_SITE_URL  省略時は https://bestrecipe.jp
  */
 export async function revalidateSite(
   env: Record<string, string | undefined> = process.env,
 ): Promise<void> {
-  const base = (env.REVALIDATE_SITE_URL || 'https://recipi.jp').replace(/\/$/, '')
+  const base = (env.REVALIDATE_SITE_URL || 'https://bestrecipe.jp').replace(/\/$/, '')
   const url = `${base}/api/revalidate`
   const secret = env.REVALIDATE_SECRET
   const manual = `curl -X POST ${url} -H "Authorization: Bearer $REVALIDATE_SECRET"`
