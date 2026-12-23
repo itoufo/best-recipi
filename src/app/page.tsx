@@ -9,7 +9,8 @@ import { TagFilterBar } from '@/components/tags/tag-filter-bar'
 import { PersonalizedRecommendations } from '@/components/recipe/personalized-recommendations'
 import { SITE } from '@/lib/constants/site'
 
-export const revalidate = 3600
+// 時間では作り直さない。レシピを入れるスクリプトの最後に /api/revalidate を呼んで作り直す
+export const revalidate = false
 
 export default async function HomePage() {
   const [featured, latest, categories, tagCategories] = await Promise.all([

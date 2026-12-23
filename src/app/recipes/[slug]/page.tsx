@@ -16,7 +16,8 @@ import { AdSlot } from '@/components/ads/ad-slot'
 import { SITE } from '@/lib/constants/site'
 import { formatDate } from '@/lib/utils/format'
 
-export const revalidate = 3600
+// 時間では作り直さない。レシピを入れるスクリプトの最後に /api/revalidate を呼んで作り直す
+export const revalidate = false
 export const dynamicParams = true
 
 interface PageProps {

@@ -12,6 +12,7 @@
 import { createClient } from '@supabase/supabase-js'
 import * as fs from 'fs'
 import * as path from 'path'
+import { revalidateSite } from './lib/revalidate-site'
 
 const RECIPES_DIR = path.join(__dirname, 'output', 'recipes')
 const INGREDIENTS_DATA = path.join(__dirname, 'data', 'niche-ingredients.json')
@@ -228,6 +229,7 @@ async function main() {
   }
 
   console.log(`\nDone! Imported ${total} recipes, ${errors} errors`)
+  await revalidateSite()
 }
 
 main().catch(console.error)

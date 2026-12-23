@@ -6,6 +6,7 @@
 import { createClient } from '@supabase/supabase-js'
 import * as fs from 'fs'
 import * as path from 'path'
+import { revalidateSite } from './lib/revalidate-site'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -453,6 +454,7 @@ async function main() {
   await seedAllIngredients()
   await seedSampleRecipes()
   console.log('\nDone!')
+  await revalidateSite()
 }
 
 main().catch(console.error)
