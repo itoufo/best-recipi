@@ -25,7 +25,7 @@ export async function createAuthClient() {
             })
           } catch {
             // Called from a Server Component — ignore.
-            // Middleware will refresh the session.
+            // 公開ページ用の middleware は無い。期限切れのトークンはブラウザ側のクライアントが更新する。
           }
         },
       },
