@@ -6,7 +6,13 @@ import { InfiniteRecipeGrid } from '@/components/recipe/infinite-recipe-grid'
 import { Breadcrumb } from '@/components/layout/breadcrumb'
 import { SITE } from '@/lib/constants/site'
 
-export const revalidate = 3600
+// 時間では作り直さない。レシピを入れるスクリプトの最後に /api/revalidate を呼んで作り直す
+export const revalidate = false
+
+// 空でも generateStaticParams があると、初回アクセスで作ったページを保持する（無いと毎回描画になる）
+export async function generateStaticParams() {
+  return []
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>

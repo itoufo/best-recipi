@@ -9,6 +9,7 @@
 import { createClient } from '@supabase/supabase-js'
 import * as fs from 'fs'
 import * as path from 'path'
+import { revalidateSite } from './lib/revalidate-site'
 
 // Read env manually (no dotenv)
 const envFile = fs.readFileSync(path.join(__dirname, '..', '.env.local'), 'utf-8')
@@ -216,6 +217,7 @@ async function main() {
   }
 
   console.log(`\n✅ Done: ${totalOk} succeeded, ${totalFail} failed`)
+  if (totalOk > 0) await revalidateSite(env)
 }
 
 main().catch(console.error)

@@ -11,46 +11,50 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllTagSlugs(),
   ])
 
+  // 生成時刻 (new Date()) を入れると作り直すたびに中身が変わるので、最も新しいレシピの更新日時を使う
+  const latest = recipeSlugs.reduce<Date | undefined>((acc, r) => {
+    const d = new Date(r.updated_at)
+    return !acc || d > acc ? d : acc
+  }, undefined)
+
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: SITE.url,
-      lastModified: new Date(),
+      lastModified: latest,
       changeFrequency: 'daily',
       priority: 1.0,
     },
     {
       url: `${SITE.url}/recipes`,
-      lastModified: new Date(),
+      lastModified: latest,
       changeFrequency: 'daily',
       priority: 0.9,
     },
     {
       url: `${SITE.url}/tags`,
-      lastModified: new Date(),
+      lastModified: latest,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${SITE.url}/ingredients`,
-      lastModified: new Date(),
+      lastModified: latest,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
     {
       url: `${SITE.url}/categories`,
-      lastModified: new Date(),
+      lastModified: latest,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
     {
       url: `${SITE.url}/about`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.3,
     },
     {
       url: `${SITE.url}/privacy`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.2,
     },
@@ -72,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const tagPages: MetadataRoute.Sitemap = tagSlugs.map((t) => ({
     url: `${SITE.url}/tags/${t.slug}`,
-    lastModified: new Date(),
+    lastModified: latest,
     changeFrequency: 'weekly' as const,
     priority: 0.6,
   }))
